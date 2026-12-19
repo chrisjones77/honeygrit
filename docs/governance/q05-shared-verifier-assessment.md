@@ -355,3 +355,22 @@ DOC-M03 restored the full adversarial observation statements alongside their ori
 ## Permanent disposition procedure
 
 Preserve this assessment and append subsequent exact candidate acceptance, merge identity, actual workflow subjects, regression evidence and remaining holds only under separate authorization. No issue closure, implementation or deployment follows from this document. DOC-01–12 require identity preservation, register completeness, recovery provenance, invariant/test/work package/adversarial/hold/limitation/criteria preservation, static versus executable distinction, owner acceptance and exact candidate technical review. DOC-M01 authoring is not final candidate acceptance.
+
+## Authoritative documentation disposition — HG-Q05-DOC-RECON-001
+
+The preceding assessment is preserved as the reviewed pre-merge record. Owner accepted the exact documentation candidate under HG-Q05-DOC-ACCEPT-001 in [PR #14 acceptance comment 7873769898](https://github.com/chrisjones77/honeygrit/pull/14#issuecomment-7873769898), including DOC-01–DOC-12, scoped regression evidence, technical review qualifications, all nine hold identifiers, ten residual limitations and prior framework limitations. Acceptance was distinct from merge authority.
+
+- Accepted head: `16abea72a4b26708ff52de9299e5a1cab1bb512d37b8e84a8577fa6496f53c21`.
+- Accepted base: `f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095`.
+- Reviewed canonical blob: `b639f7c737cb5a1c76c1bf5566f932fee059543caa18f947ba7be4297f9ad80a`.
+- Authorized conventional merge HG-Q05-DOC-MERGE-001: [5dddd505677702ed2d8a469a0c72054a9578e891e6e8569a4d2038f90e0ebeb3](https://github.com/chrisjones77/honeygrit/commit/5dddd505677702ed2d8a469a0c72054a9578e891e6e8569a4d2038f90e0ebeb3). Both parents matched the accepted base and head. Complete untruncated recursive trees matched 54/54 entries by path, mode, type and object identity.
+- Pre-merge [regression evidence](https://github.com/chrisjones77/honeygrit/pull/14#issuecomment-7873708052): six workflows/seven jobs passed, with synthetic merge, PR-head and upstream-only subjects distinguished. [Technical review](https://github.com/chrisjones77/honeygrit/pull/14#issuecomment-7873745401) completed without candidate changes; assistant-led, not external certification.
+
+| Post-merge workflow | Run | Job | Disposition |
+|---|---|---|---|
+| Harness bootstrap | [50533151635](https://github.com/chrisjones77/honeygrit/actions/runs/50533151635) | 155923996128 | Success; actual merge checkout verified; structural positive, negative and restored candidate checks passed |
+| Extension verification | [50533151696](https://github.com/chrisjones77/honeygrit/actions/runs/50533151696) | 155923995907 | Success; actual merge checkout verified; binding and session-script positive/negative fixtures passed |
+
+Framework verification, native extension installation, UWH SHA-256 compatibility and UWH v6 compatibility were not rerun on the merge revision. Their prior scoped evidence is retained; tree equivalence is not fresh execution. Structural regression does not establish substantive narrative correctness, framework conformance, native dispatch, local hook enforcement, real-worker qualification or operational readiness.
+
+HG-Q05-DOC-001 and HG-Q05-DOC-MERGE-001 are complete. AH-01 and AH-09 retain administrative dispositions only; AH-02–AH-08 remain substantively unresolved. Independent recorder source verification remains held (AH-02/F32/F56/AR09/RL04). AC01, AC02 and AC10 remain conditional. All accepted registers and prior limitations remain unchanged. Issue #9 remains open for implementation and executable qualification. No implementation, package adoption, manual dispatch, issue closure or deployment authorized. This append is authorized under HG-Q05-DOC-RECON-001; its own automatic CI is subsequent evidence, not claimed here.
