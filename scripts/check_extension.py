@@ -9,8 +9,11 @@ def validate(m):
     if set(m['hooks']) != EXPECTED:
         raise ValueError('hook coverage mismatch')
     commands = {c['name']: c['file'] for c in m['provides']['commands']}
-    if len(commands) != len(EXPECTED):
+    if len(commands) != len(EXPECTED) + 1:
         raise ValueError('command coverage mismatch')
+    event = m['events']['session_start']['command']
+    if event not in commands or not (ROOT / commands[event]).is_file():
+        raise ValueError('missing session event command')
     for hook in m['hooks'].values():
         if hook['optional'] is not False or hook['command'] not in commands:
             raise ValueError('invalid mandatory hook binding')
