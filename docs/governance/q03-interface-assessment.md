@@ -105,3 +105,27 @@ Accepted scoped assessment and planning baseline only. Spec 001 draft. Issue #7 
 
 ### Documentation candidate lifecycle
 Historical draft status above is intentional. After separate owner acceptance and authorized merge, append exact accepted candidate, review/CI evidence, merge identity and postmerge verification in a separately authorized disposition record. Do not infer issue closure from merge. DR-01 priority and conditional holds, DR-02 source navigation, DR-03 lifecycle disposition procedure, DR-04 residual references addressed in this candidate; actual acceptance and merge remain pending.
+
+## Authoritative documentation disposition
+
+Record: HG-Q03-DOC-RECON-001  
+Owner acceptance: HG-Q03-DOC-ACCEPT-001  
+Date: 2026-12-19
+
+The owner accepted the exact documentation candidate of HONEYGRIT PR #13, including DOC-RL01–DOC-RL08 and all retained framework limitations, and separately authorized its merge.
+
+- Accepted candidate: `bfa0708333fd8a084d5ae735d44bf40f6b02e5c93fd7e093ca67210aa3aedc26`
+- Main merge: `b9edb9d1a6b6f8d98e6f84aa19ee7d65b947efa8afb17330367e868553e148a7`
+- Owner acceptance: [PR #13, comment 7873315329](https://github.com/chrisjones77/honeygrit/pull/13#issuecomment-7873315329).
+- Pre-merge regression: six of six workflows passed.
+- Post-merge configuration verification: all 53 recursive Git tree entries matched the accepted candidate, including paths, modes, types and object identities.
+- Post-merge harness bootstrap: [run 50529787896, job 155913478114](https://github.com/chrisjones77/honeygrit/actions/runs/50529787896/job/155913478114) — passed.
+- Post-merge extension verification: [run 50529787877, job 155913478040](https://github.com/chrisjones77/honeygrit/actions/runs/50529787877/job/155913478040) — passed.
+
+DOC-01–DOC-10 are satisfied within the accepted documentation scope. Historical statements identifying the candidate as pending acceptance or merge are superseded by this disposition.
+
+The canonical register HG-Q03-FINDINGS-v1 retains 31 findings, six supplementary adversarial observations, eight corrective-action packages and all approved historical aliases.
+
+This disposition establishes acceptance of the Q-03 source-assessment and planning documentation only. It does not establish executable interface conformance, integrated Spec 001 acceptance, independent external certification, host enforcement qualification or downstream adapter adoption.
+
+HONEYGRIT issue #7 remains open. All previously acknowledged residual limitations remain in force. No upstream modifications, package adoption, provider invocation, issue closure or deployment are authorized.
