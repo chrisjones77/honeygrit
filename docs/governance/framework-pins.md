@@ -12,3 +12,7 @@ Hosted bootstrap evidence: https://github.com/chrisjones77/honeygrit/actions/run
 ## Q-05 assessment reference
 
 [Q-05 shared verifier architecture and reuse assessment](q05-shared-verifier-assessment.md) records HG-Q05-ASSESS-ACCEPT-001 and HG-Q05-DOC-REC-ACCEPT-001. All existing framework and package identities remain unchanged; the Spec Kit–4H adapter remains accepted upstream but unadopted. Static inspection is not executable qualification. The independent recorder source-verification hold (AH-02), all substantive Q-05 holds and all prior framework and Q-03 limitations remain applicable. Issue #9 remains open; no implementation, adoption or release authority follows.
+
+## Q-04 assessment reference
+
+[Q-04 native host enforcement architecture assessment](q04-host-enforcement-assessment.md) records HG-Q04-ASSESS-ACCEPT-001 (G1 only). All accepted framework and package identities remain unchanged; the Codex and Claude Code assessment references are not adopted dependencies or installed-runtime identities. All fourteen Q-04 holds, substantive Q-05 holds (including independent recorder source verification), and prior framework limitations remain applicable. Issue #8 remains open; no implementation, executable qualification, adoption or release authority follows.
