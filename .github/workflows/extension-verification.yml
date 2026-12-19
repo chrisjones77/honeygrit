@@ -1,0 +1,27 @@
+name: Extension verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact SHA-256 candidate
+        env:
+          CANDIDATE: ${{ github.sha }}
+        run: |
+          set -eu
+          git init --object-format=sha256 candidate
+          git -C candidate fetch --depth=1 https://github.com/chrisjones77/honeygrit.git "$CANDIDATE"
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+      - name: Verify extension bindings and negative fixtures
+        working-directory: candidate
+        run: |
+          python3 -m venv "$RUNNER_TEMP/extension-env"
+          "$RUNNER_TEMP/extension-env/bin/pip" install PyYAML==6.0.2
+          "$RUNNER_TEMP/extension-env/bin/python" scripts/check_extension.py
