@@ -36,6 +36,7 @@ jobs:
           node --version
           node -e 'const [a,b]=process.versions.node.split(".").map(Number); if(a<22||(a===22&&b<13)) process.exit(1)'
           node package.mjs inventory
+          node --input-type=module -e 'import {packageInventory} from "./package.mjs"; if(packageInventory().sourceSha256!=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25") throw Error("UWH package mismatch"); console.log("HG_UWH_IDENTITY_PASS")'
           node examples/attended-review.mjs
       - name: Spec Kit pinned installation and qualification
         run: bash candidate/scripts/qualify-spec-kit.sh "$RUNNER_TEMP/hg-q02"
