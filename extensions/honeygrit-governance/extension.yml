@@ -35,6 +35,9 @@ provides:
     - name: speckit.honeygrit-governance.after-analyze
       file: commands/after_analyze.md
       description: Governance guidance for after_analyze
+    - name: speckit.honeygrit-governance.session-start
+      file: commands/session_start.md
+      description: Deterministic session structural check
 hooks:
   before_specify:
     command: speckit.honeygrit-governance.before-specify
@@ -68,3 +71,7 @@ hooks:
     command: speckit.honeygrit-governance.after-analyze
     optional: false
     description: Review governance prerequisites for after_analyze
+
+events:
+  session_start:
+    command: speckit.honeygrit-governance.session-start
