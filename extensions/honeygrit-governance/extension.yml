@@ -1,0 +1,70 @@
+schema_version: "1.0"
+extension:
+  id: honeygrit-governance
+  name: HONEYGRIT Engineering Governance
+  version: "0.1.0"
+  description: QVCH and UWH lifecycle guidance
+  author: HONEYGRIT
+  repository: https://github.com/chrisjones77/honeygrit
+  license: MIT
+requires:
+  speckit_version: ">=1.3.0"
+provides:
+  commands:
+    - name: speckit.honeygrit-governance.before-specify
+      file: commands/before_specify.md
+      description: Governance guidance for before_specify
+    - name: speckit.honeygrit-governance.after-specify
+      file: commands/after_specify.md
+      description: Governance guidance for after_specify
+    - name: speckit.honeygrit-governance.before-plan
+      file: commands/before_plan.md
+      description: Governance guidance for before_plan
+    - name: speckit.honeygrit-governance.after-plan
+      file: commands/after_plan.md
+      description: Governance guidance for after_plan
+    - name: speckit.honeygrit-governance.after-tasks
+      file: commands/after_tasks.md
+      description: Governance guidance for after_tasks
+    - name: speckit.honeygrit-governance.before-implement
+      file: commands/before_implement.md
+      description: Governance guidance for before_implement
+    - name: speckit.honeygrit-governance.after-implement
+      file: commands/after_implement.md
+      description: Governance guidance for after_implement
+    - name: speckit.honeygrit-governance.after-analyze
+      file: commands/after_analyze.md
+      description: Governance guidance for after_analyze
+hooks:
+  before_specify:
+    command: speckit.honeygrit-governance.before-specify
+    optional: false
+    description: Review governance prerequisites for before_specify
+  after_specify:
+    command: speckit.honeygrit-governance.after-specify
+    optional: false
+    description: Review governance prerequisites for after_specify
+  before_plan:
+    command: speckit.honeygrit-governance.before-plan
+    optional: false
+    description: Review governance prerequisites for before_plan
+  after_plan:
+    command: speckit.honeygrit-governance.after-plan
+    optional: false
+    description: Review governance prerequisites for after_plan
+  after_tasks:
+    command: speckit.honeygrit-governance.after-tasks
+    optional: false
+    description: Review governance prerequisites for after_tasks
+  before_implement:
+    command: speckit.honeygrit-governance.before-implement
+    optional: false
+    description: Review governance prerequisites for before_implement
+  after_implement:
+    command: speckit.honeygrit-governance.after-implement
+    optional: false
+    description: Review governance prerequisites for after_implement
+  after_analyze:
+    command: speckit.honeygrit-governance.after-analyze
+    optional: false
+    description: Review governance prerequisites for after_analyze
