@@ -1,6 +1,10 @@
 name: Spec Kit lock replay
 on:
   pull_request:
+  push:
+    paths:
+      - '.github/workflows/spec-kit-lock-replay.yml'
+      - 'locks/spec-kit-linux-x86_64-py312.lock'
 permissions:
   contents: read
 jobs:
@@ -13,7 +17,7 @@ jobs:
           python-version: '3.12.12'
       - name: Fetch exact candidate and Spec Kit
         env:
-          CANDIDATE: ${{ github.event.pull_request.head.sha }}
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -eu
           git init --object-format=sha256 candidate
