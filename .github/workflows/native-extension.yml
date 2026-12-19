@@ -36,3 +36,7 @@ jobs:
           "$CLI" extension list
           test -d .specify/extensions/honeygrit-governance
           find .specify/extensions -maxdepth 3 -type f | sort
+
+      - name: Verify native hook registration
+        run: |
+          "$RUNNER_TEMP/specify-env/bin/python" candidate/scripts/check_native_registration.py fixture
