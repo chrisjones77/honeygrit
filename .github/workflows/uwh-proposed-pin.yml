@@ -1,0 +1,24 @@
+name: UWH proposed package pin
+on:
+  push:
+    paths:
+      - '.github/workflows/uwh-proposed-pin.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve exact unmerged corrective candidate
+        run: |
+          set -eu
+          git init --object-format=sha1 skills
+          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git 311558f45c41bf01a76b3823f6ba009f5c0cc613
+          git -C skills checkout --detach FETCH_HEAD
+          test "$(git -C skills rev-parse HEAD)" = 311558f45c41bf01a76b3823f6ba009f5c0cc613
+      - name: Calculate proposed package and embedded bundle pins
+        working-directory: skills/unified-work-harness
+        run: |
+          node --input-type=module -e 'import {packageInventory} from "./package.mjs"; import {inspectBundledSource} from "./bundle.mjs"; console.log(JSON.stringify({candidate:"311558f45c41bf01a76b3823f6ba009f5c0cc613",packageSha256:packageInventory().sourceSha256,bundleSha256:inspectBundledSource().sha256,acceptance:"pending",execution_authorized:false},null,2))'
