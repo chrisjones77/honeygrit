@@ -25,3 +25,16 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/extension-env"
           "$RUNNER_TEMP/extension-env/bin/pip" install PyYAML==6.0.2
           "$RUNNER_TEMP/extension-env/bin/python" scripts/check_extension.py
+
+      - name: Exercise session script positive and negative fixtures
+        working-directory: candidate
+        run: |
+          set -eu
+          SCRIPT=extensions/honeygrit-governance/scripts/session-start.sh
+          sh "$SCRIPT"
+          mv AGENTS.md AGENTS.md.fixture
+          trap 'mv AGENTS.md.fixture AGENTS.md' EXIT
+          if sh "$SCRIPT"; then
+            echo 'Unexpected acceptance of missing governance artifact' >&2
+            exit 1
+          fi
