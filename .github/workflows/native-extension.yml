@@ -1,42 +1,30 @@
 name: Native extension installation
 on:
   workflow_dispatch:
+  pull_request:
   push:
     paths:
       - 'extensions/honeygrit-governance/**'
       - '.github/workflows/native-extension.yml'
+      - 'scripts/qualify-*.sh'
+      - 'scripts/check_native_registration.py'
 permissions:
   contents: read
 jobs:
   install:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Fetch candidate and Spec Kit
+      - name: Fetch exact candidate
         env:
-          CANDIDATE: ${{ github.sha }}
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -eu
           git init --object-format=sha256 candidate
           git -C candidate fetch --depth=1 https://github.com/chrisjones77/honeygrit.git "$CANDIDATE"
           git -C candidate checkout --detach FETCH_HEAD
           test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
-          git clone --depth=1 --branch v1.3.0 https://github.com/github/spec-kit.git upstream
-          git -C upstream rev-parse HEAD
-          python3 -m venv "$RUNNER_TEMP/specify-env"
-          "$RUNNER_TEMP/specify-env/bin/pip" install ./upstream
-      - name: Install extension in disposable fixture
-        run: |
-          set -eu
-          CLI="$RUNNER_TEMP/specify-env/bin/specify"
-          EXT="$PWD/candidate/extensions/honeygrit-governance"
-          "$CLI" init fixture --integration none
-          cd fixture
-          "$CLI" extension add --dev "$EXT"
-          "$CLI" extension list
-          test -d .specify/extensions/honeygrit-governance
-          find .specify/extensions -maxdepth 3 -type f | sort
-
-      - name: Verify native hook registration
-        run: |
-          "$RUNNER_TEMP/specify-env/bin/python" candidate/scripts/check_native_registration.py fixture
+      - name: Qualify accepted upstream installer
+        run: bash candidate/scripts/qualify-spec-kit.sh "$RUNNER_TEMP/hg-native"
+      - name: Register actual HONEYGRIT extension in verified namespace
+        run: bash candidate/scripts/qualify-native-extension.sh "$PWD/candidate" "$RUNNER_TEMP/hg-native"
