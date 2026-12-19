@@ -1,5 +1,6 @@
 name: UWH v6 compatibility
 on:
+  pull_request:
   workflow_dispatch:
   push:
     paths:
@@ -19,9 +20,9 @@ jobs:
         run: |
           set -eu
           git init skills
-          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git 63a3cf6855fd97a4a5136a7f872877e6dd73df08
           git -C skills checkout --detach FETCH_HEAD
-          test "$(git -C skills rev-parse HEAD)" = f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          test "$(git -C skills rev-parse HEAD)" = 63a3cf6855fd97a4a5136a7f872877e6dd73df08
       - name: Exercise upstream synthetic v6 cases with selected Git object format
         working-directory: skills/unified-work-harness
         env:
