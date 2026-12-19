@@ -1,0 +1,29 @@
+name: UWH SHA-256 compatibility
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/uwh-sha256-fixture.mjs'
+      - '.github/workflows/uwh-sha256.yml'
+permissions:
+  contents: read
+jobs:
+  coordination:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact candidate and canonical UWH
+        env:
+          CANDIDATE: ${{ github.sha }}
+        run: |
+          set -eu
+          git init --object-format=sha256 candidate
+          git -C candidate fetch --depth=1 https://github.com/chrisjones77/honeygrit.git "$CANDIDATE"
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+          git init skills
+          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          git -C skills checkout --detach FETCH_HEAD
+          test "$(git -C skills rev-parse HEAD)" = f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+      - name: Exercise canonical coordination with synthetic SHA-256 workspace
+        run: node candidate/scripts/uwh-sha256-fixture.mjs skills/unified-work-harness
