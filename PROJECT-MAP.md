@@ -7,4 +7,6 @@
 
 - [Framework source pins](docs/governance/framework-pins.md)
 - [Upstream-first tooling policy](docs/governance/upstream-first-harness-tooling.md)
-- [Spec Kit adoption candidate and evidence](docs/governance/spec-kit-adoption.md)
+- [Spec Kit accepted adoption and evidence](docs/governance/spec-kit-adoption.md)
+
+- [Q-03 interface assessment](docs/governance/q03-interface-assessment.md)
