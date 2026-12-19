@@ -1,0 +1,34 @@
+name: UWH v6 compatibility
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/uwh-v6-compatibility.yml'
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        object-format: [sha1, sha256]
+    steps:
+      - name: Fetch canonical reviewed UWH
+        run: |
+          set -eu
+          git init skills
+          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          git -C skills checkout --detach FETCH_HEAD
+          test "$(git -C skills rev-parse HEAD)" = f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+      - name: Exercise upstream synthetic v6 cases with selected Git object format
+        working-directory: skills/unified-work-harness
+        env:
+          GIT_DEFAULT_HASH: ${{ matrix.object-format }}
+          UNIFIED_TEST_INSTALLED_OPENCODE: '0'
+        run: |
+          set -eu
+          git init --quiet "$RUNNER_TEMP/hash-probe"
+          test "$(git -C "$RUNNER_TEMP/hash-probe" rev-parse --show-object-format)" = "$GIT_DEFAULT_HASH"
+          node --test --test-name-pattern='v6 refuses stale evidence|ambiguous endpoints and non-loopback IPv6|OpenCode completion after a source read, upstream status 200' integrated.test.mjs
