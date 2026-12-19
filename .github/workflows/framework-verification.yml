@@ -6,9 +6,18 @@ permissions:
   contents: read
 jobs:
   upstream:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Fetch exact HONEYGRIT candidate
+        env:
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          git init --object-format=sha256 candidate
+          git -C candidate fetch --depth=1 https://github.com/chrisjones77/honeygrit.git "$CANDIDATE"
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
       - name: Resolve pinned sources
         run: |
           set -eu
@@ -20,8 +29,6 @@ jobs:
           git -C skills fetch --depth=1 origin 1c2bcfc0d5031b55dc1d2ce5d19b6ee26d487bb9
           git -C skills show FETCH_HEAD:qvch/SKILL.md > qvch.md
           sha256sum qvch.md
-          git clone --depth=1 --branch v1.3.0 https://github.com/github/spec-kit.git spec-kit
-          git -C spec-kit rev-parse HEAD
       - name: UWH offline smoke test
         working-directory: skills/unified-work-harness
         run: |
@@ -30,12 +37,5 @@ jobs:
           node -e 'const [a,b]=process.versions.node.split(".").map(Number); if(a<22||(a===22&&b<13)) process.exit(1)'
           node package.mjs inventory
           node examples/attended-review.mjs
-      - name: Spec Kit isolated installation and initialization
-        run: |
-          set -eu
-          python3 -m venv specify-env
-          specify-env/bin/pip install ./spec-kit
-          specify-env/bin/specify version
-          specify-env/bin/specify init fixture --integration none
-          test -d fixture/.specify
-          specify-env/bin/pip freeze
+      - name: Spec Kit pinned installation and qualification
+        run: bash candidate/scripts/qualify-spec-kit.sh "$RUNNER_TEMP/hg-q02"
