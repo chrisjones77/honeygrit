@@ -10,3 +10,5 @@
 - [Spec Kit accepted adoption and evidence](docs/governance/spec-kit-adoption.md)
 
 - [Q-03 interface assessment](docs/governance/q03-interface-assessment.md)
+
+- [Q-05 shared verifier architecture and reuse assessment](docs/governance/q05-shared-verifier-assessment.md) — scoped assessment accepted; implementation and qualification remain outstanding (issue #9).
