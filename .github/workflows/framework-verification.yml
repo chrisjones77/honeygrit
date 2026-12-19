@@ -1,5 +1,6 @@
 name: Framework verification
 on:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,9 +14,9 @@ jobs:
           set -eu
           git init skills
           git -C skills remote add origin https://github.com/chrisjones77/skills.git
-          git -C skills fetch --depth=1 origin f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          git -C skills fetch --depth=1 origin 63a3cf6855fd97a4a5136a7f872877e6dd73df08
           git -C skills checkout --detach FETCH_HEAD
-          test "$(git -C skills rev-parse HEAD)" = f8195f6d7606edce9ccebaa334a10b8a5132c3d2
+          test "$(git -C skills rev-parse HEAD)" = 63a3cf6855fd97a4a5136a7f872877e6dd73df08
           git -C skills fetch --depth=1 origin 1c2bcfc0d5031b55dc1d2ce5d19b6ee26d487bb9
           git -C skills show FETCH_HEAD:qvch/SKILL.md > qvch.md
           sha256sum qvch.md
