@@ -10,6 +10,8 @@ def verify(config, manifest, expected):
     assert manifest == expected, "Manifest mismatch"
     assert set(manifest["hooks"]) == set(EVENTS), "Hook membership"
     assert ID in config["installed"], "Missing extension"
+    actual = {event for event, bindings in config["hooks"].items() if any(h["extension"] == ID for h in bindings)}
+    assert actual == set(EVENTS), "Registry hook membership"
     for event in EVENTS:
         matches = [h for h in config["hooks"].get(event,[]) if h["extension"] == ID]
         assert len(matches)==1, "Binding membership"
@@ -24,13 +26,14 @@ manifest = yaml.safe_load((fixture / ".specify/extensions" / ID / "extension.yml
 verify(config,manifest,expected)
 for event in EVENTS:
     print("HG_NATIVE_BINDING",event)
-for name,diagnostic in (("missing","Binding membership"),("optional","Mandatory binding"),("wrong","Binding identity")):
+for name,diagnostic in (("missing","Registry hook membership"),("optional","Mandatory binding"),("wrong","Binding identity"),("extra","Registry hook membership")):
     bad=copy.deepcopy(config)
     hooks=bad["hooks"][EVENTS[0]]
     h=next(h for h in hooks if h["extension"]==ID)
     if name=="missing": hooks.remove(h)
     elif name=="optional": h["optional"]=True
-    else: h["command"]="wrong"
+    elif name=="wrong": h["command"]="wrong"
+    else: bad["hooks"]["unexpected_event"]=[copy.deepcopy(h)]
     try: verify(bad,manifest,expected)
     except AssertionError as exc:
         if str(exc)!=diagnostic: raise
