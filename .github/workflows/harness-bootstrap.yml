@@ -1,0 +1,42 @@
+name: Harness bootstrap
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact candidate using SHA-256 Git
+        env:
+          CANDIDATE: ${{ github.sha }}
+        run: |
+          set -eu
+          git init --object-format=sha256 candidate
+          git -C candidate remote add origin https://github.com/chrisjones77/honeygrit.git
+          git -C candidate fetch --depth=1 origin "$CANDIDATE"
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+      - name: Structural verification
+        working-directory: candidate
+        run: python3 scripts/check_governance.py
+      - name: Negative structural fixture
+        working-directory: candidate
+        run: |
+          set -eu
+          mv AGENTS.md AGENTS.md.fixture
+          trap 'mv AGENTS.md.fixture AGENTS.md' EXIT
+          if python3 scripts/check_governance.py; then
+            echo 'Unexpected acceptance of missing governance artifact' >&2
+            exit 1
+          fi
+      - name: Verify restored candidate
+        working-directory: candidate
+        run: |
+          python3 scripts/check_governance.py
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD
+          sha256sum scripts/check_governance.py .github/workflows/harness-bootstrap.yml
