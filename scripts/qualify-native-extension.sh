@@ -12,9 +12,19 @@ export LD_LIBRARY_PATH="$work/python/extracted/lib"
 export PATH="$work/python/extracted/bin:/usr/bin:/bin"
 unset PYTHONHOME PYTHONPATH
 parent="$(readlink /proc/self/ns/net)"
-snapshot() { (cd "$candidate"; find extensions scripts -type f -print0 | sort -z | xargs -0 sha256sum); }
+snapshot() {
+ (cd "$candidate"
+  git rev-parse HEAD
+  git status --porcelain=v1 --untracked-files=all --ignored
+  git ls-files -v
+  find . -path './.git' -prune -o -type f -print0 | sort -z | xargs -0 sha256sum
+  find . -path './.git' -prune -o -printf '%y %m %p %l\n' | sort
+ )
+}
+test -z "$(git -C "$candidate" status --porcelain=v1 --untracked-files=all --ignored)"
+
 snapshot > "$work/hg-before"
-sudo -n unshare --net -- setpriv --reuid "$uid" --regid "$gid" --clear-groups --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "PATH=$PATH" "$envroot/bin/python" -I -c '
+sudo -n unshare --net -- setpriv --reuid "$uid" --regid "$gid" --clear-groups --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all env -i "HOME=$work" "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "PATH=$PATH" "PIP_CONFIG_FILE=/dev/null" "PIP_NO_INDEX=1" "GIT_CONFIG_NOSYSTEM=1" "GIT_CONFIG_GLOBAL=/dev/null" "$envroot/bin/python" -I -c '
 import os,sys,socket,json,subprocess
 status=dict(line.split(":",1) for line in open("/proc/self/status") if ":" in line)
 obs=dict(uid=os.getuid(),gid=os.getgid(),namespace=os.readlink("/proc/self/ns/net"),interfaces=[n for _,n in socket.if_nameindex()],cap_eff=status["CapEff"].strip(),cap_bnd=status["CapBnd"].strip(),no_new_privs=status["NoNewPrivs"].strip())
