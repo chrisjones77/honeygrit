@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Retrieve exact unmerged corrective candidate
+      - name: Retrieve exact merged corrective revision
         run: |
           set -eu
           git init --object-format=sha1 skills
-          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git 311558f45c41bf01a76b3823f6ba009f5c0cc613
+          git -C skills fetch --depth=1 https://github.com/chrisjones77/skills.git 63a3cf6855fd97a4a5136a7f872877e6dd73df08
           git -C skills checkout --detach FETCH_HEAD
-          test "$(git -C skills rev-parse HEAD)" = 311558f45c41bf01a76b3823f6ba009f5c0cc613
-      - name: Calculate proposed package and embedded bundle pins
+          test "$(git -C skills rev-parse HEAD)" = 63a3cf6855fd97a4a5136a7f872877e6dd73df08
+      - name: Verify merged package and bundle against accepted pins
         working-directory: skills/unified-work-harness
         run: |
-          node --input-type=module -e 'import {packageInventory} from "./package.mjs"; import {inspectBundledSource} from "./bundle.mjs"; console.log(JSON.stringify({candidate:"311558f45c41bf01a76b3823f6ba009f5c0cc613",packageSha256:packageInventory().sourceSha256,bundleSha256:inspectBundledSource().sha256,acceptance:"pending",execution_authorized:false},null,2))'
+          node --input-type=module -e 'import {packageInventory} from "./package.mjs"; import {inspectBundledSource} from "./bundle.mjs"; if(packageInventory().sourceSha256!=="a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25" || inspectBundledSource().sha256!=="b9a15200f59863b114123af26ba3f00cfdc232a524e9bda12ac3be90b7cc74e9") throw Error("Accepted pin mismatch"); console.log(JSON.stringify({candidate:"63a3cf6855fd97a4a5136a7f872877e6dd73df08",packageSha256:packageInventory().sourceSha256,bundleSha256:inspectBundledSource().sha256,acceptance:"scoped-accepted",execution_authorized:false},null,2))'
