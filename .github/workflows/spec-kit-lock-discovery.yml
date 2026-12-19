@@ -1,0 +1,62 @@
+name: Spec Kit lock discovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spec-kit-lock-discovery.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.12'
+      - name: Fetch immutable Spec Kit source
+        run: |
+          set -eu
+          git init --object-format=sha1 spec-kit
+          git -C spec-kit fetch --depth=1 https://github.com/github/spec-kit.git 34a0d388eac671d656eb05b125ad3ed6056168ed
+          git -C spec-kit checkout --detach FETCH_HEAD
+          test "$(git -C spec-kit rev-parse HEAD)" = 34a0d388eac671d656eb05b125ad3ed6056168ed
+          python --version
+          python -m pip --version
+      - name: Resolve wheel-only build and runtime dependency candidates
+        run: |
+          set -eu
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          p=tomllib.loads(Path("spec-kit/pyproject.toml").read_text())
+          Path("requirements.in").write_text("\n".join(p["project"]["dependencies"]+p["build-system"]["requires"])+"\n")
+          PY
+          python -m pip download --only-binary=:all: --dest wheelhouse -r requirements.in
+          python - <<'PY'
+          from pathlib import Path
+          from pip._vendor.packaging.utils import parse_wheel_filename
+          import hashlib
+          rows=[]
+          for p in sorted(Path("wheelhouse").glob("*.whl")):
+              name,version,_,_=parse_wheel_filename(p.name)
+              rows.append(f"{name}=={version} --hash=sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}")
+          assert rows
+          Path("requirements.lock").write_text("\n".join(sorted(rows))+"\n")
+          print(Path("requirements.lock").read_text())
+          PY
+      - name: Offline candidate installation and initialization
+        run: |
+          set -eu
+          python -m venv fixture-env
+          fixture-env/bin/python -m pip install --no-index --find-links wheelhouse --require-hashes -r requirements.lock
+          fixture-env/bin/python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir built spec-kit
+          fixture-env/bin/python -m pip install --no-index --no-deps built/*.whl
+          fixture-env/bin/python -m pip check
+          fixture-env/bin/specify version
+          fixture-env/bin/specify init fixture --integration none
+          test -d fixture/.specify
+          sha256sum requirements.lock built/*.whl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spec-kit-lock-candidate
+          path: requirements.lock
