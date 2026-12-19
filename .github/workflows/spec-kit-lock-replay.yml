@@ -1,0 +1,58 @@
+name: Spec Kit lock replay
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.12'
+      - name: Fetch exact candidate and Spec Kit
+        env:
+          CANDIDATE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git init --object-format=sha256 candidate
+          git -C candidate fetch --depth=1 https://github.com/chrisjones77/honeygrit.git "$CANDIDATE"
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+          git init --object-format=sha1 spec-kit
+          git -C spec-kit fetch --depth=1 https://github.com/github/spec-kit.git 34a0d388eac671d656eb05b125ad3ed6056168ed
+          git -C spec-kit checkout --detach FETCH_HEAD
+          test "$(git -C spec-kit rev-parse HEAD)" = 34a0d388eac671d656eb05b125ad3ed6056168ed
+          cp candidate/locks/spec-kit-linux-x86_64-py312.lock requirements.lock
+          sha256sum requirements.lock
+          python --version
+          python -m pip --version
+      - name: Retrieve exact hashed wheels
+        run: python -m pip download --only-binary=:all: --require-hashes --dest wheelhouse -r requirements.lock
+      - name: Reject corrupted dependency
+        run: |
+          set -eu
+          cp -r wheelhouse corrupted
+          printf 'tamper' >> "$(find corrupted -name 'click-*.whl' -print -quit)"
+          python -m venv negative
+          if negative/bin/python -m pip install --no-index --find-links corrupted --require-hashes -r requirements.lock > negative.log 2>&1; then
+            echo "Tampered wheel accepted"; exit 1
+          fi
+          grep -i 'do not match the hashes' negative.log
+      - name: Two clean builds and initialization
+        run: |
+          set -eu
+          export SOURCE_DATE_EPOCH="$(git -C spec-kit show -s --format=%ct HEAD)"
+          for i in 1 2; do
+            python -m venv "env-$i"
+            "env-$i/bin/python" -m pip install --no-index --find-links wheelhouse --require-hashes -r requirements.lock
+            "env-$i/bin/python" -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "built-$i" ./spec-kit
+            "env-$i/bin/python" -m pip install --no-index --no-deps "built-$i"/*.whl
+            "env-$i/bin/python" -m pip check
+            "env-$i/bin/specify" version
+            "env-$i/bin/specify" init "fixture-$i" --integration none
+            test -d "fixture-$i/.specify"
+            sha256sum "built-$i"/*.whl
+          done
+          cmp built-1/*.whl built-2/*.whl
