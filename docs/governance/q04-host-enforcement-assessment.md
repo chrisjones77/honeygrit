@@ -63,7 +63,7 @@ QT to implementation WP: 01→01; 02→04–05; 03→04–05; 04→01,05; 05→0
 | Spec Kit | templates/commands/plan.md | d559e517ae59bb3e664b59b528372444baac4626 |
 | Spec Kit | templates/commands/tasks.md | 1b9c4255fe8d9cd76e8f3e5952ada7a17c62a87e |
 | Spec Kit | templates/commands/analyze.md | 7de2d28f0da797998e5e30d6323b7316a74e60ff |
-| Spec Kit | templates/commands/implement.md | not captured; pinned path inspected |
+| Spec Kit | templates/commands/implement.md | f98ba525de1bb29efdb520695a4fd3fa8499bbf6 |
 | Codex | codex-rs/hooks/src/engine/failure_policy_tests.rs | 0ed6f3df90e3e84c75dca5471dd1ccba63fbc737 |
 | Codex | codex-rs/hooks/src/engine/dispatcher.rs | 242ad1b3b182d7fa7a380e7d93a64ab928ff01ff |
 | Codex | codex-rs/hooks/src/engine/discovery.rs | 8585cc6403ffa267683be9ef55555c9966f41359 |
@@ -429,3 +429,23 @@ Historical native registration and structural fixtures are scoped evidence only;
 | Q04-INV10 | Qualification remains bound to exact host profile and intended use |
 | Q04-INV11 | Review, acceptance, integration and release remain separately authorized |
 | Q04-INV12 | Reusable implementation remains upstream without unnecessary fragmentation |
+
+## DOC-M02 reconciliation (2026-12-19)
+
+Original subject de3d11e9fcac875ac41334047db58edf47bb1d796a5733894c7d39423879fcc1. All 294 canonical rows have exact ordered identifier membership, with no duplicates or omissions within each register. Nine complete recursive source trees were inspected at the declared revisions (installer and inventory share a revision); 51 of 52 original source rows matched path and blob exactly, and the missing implement.md blob was resolved from the pinned Spec Kit tree. All 52 rows now have matching identities. This establishes tree membership, not exhaustive source semantics. The additional Spec Kit integrations/installer.py row is a source inventory entry, not evidence of a separate runtime qualification. Claude public repository revision is an inventory reference, not a core runtime pin.
+
+The original QT crosswalk covers F01–F130; the following explicit planning-level supplement covers F131–F172 without asserting executable coverage:
+
+| Findings | QT families |
+|---|---|
+| F131–F136 | QT01, QT03, QT05, QT06, QT14, QT16 |
+| F137–F139 | QT08, QT12, QT13 |
+| F140–F142 | QT14, QT15, QT16 |
+| F143–F148 | QT01, QT09, QT10, QT11, QT16 |
+| F149–F152 | QT03, QT06, QT07, QT08, QT13, QT16 |
+| F153–F156 | QT08, QT14, QT15, QT16 |
+| F157–F162 | QT01, QT05, QT06, QT08, QT09, QT10, QT14 |
+| F163–F166 | QT01, QT10, QT11, QT12, QT13, QT16 |
+| F167–F172 | QT01, QT08, QT14, QT15, QT16 |
+
+These are proposed traceability refinements, not new accepted requirements. Grouped mappings require individual case refinement. Canonical definitions are concise semantic transcriptions; exact wording of earlier M00–M03 records has not been independently recovered and compared in full. No claim of verbatim transcription or exhaustive semantic verification is made. DOC03–DOC08 membership verified; semantic review remains subject to DOC-M06. All accepted holds and authority restrictions remain unchanged.
