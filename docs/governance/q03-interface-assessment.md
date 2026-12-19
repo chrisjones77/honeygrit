@@ -1,0 +1,88 @@
+# Q-03 interface assessment
+
+Record HG-Q03-RECORD-001; assessment HG-Q03-QUAL-001; owner acceptance HG-Q03-ASSESS-ACCEPT-001 received in conversation, not a signed or GitHub approval. Owner subsequently approved canonical reconciliation and authorized HG-Q03-DOC-001 documentation candidate only. This record is a draft candidate pending review and merge. No issue closure, package adoption, provider invocation or deployment authorized.
+
+## Source and identity baseline
+- QVCH: skills 1c2bcfc0d5031b55dc1d2ce5d19b6ee26d487bb9, qvch/SKILL.md, blob 5b1d2d0f6b61b50730def08ef3d8b08afc124543.
+- Engineering Work and Safety: skills 6986c69ae9ad2f5990b0fedc40cd3261c8d87543, engineering-work-safety/references/framework.md, blob faab6c230e7e3a60683354b3719ad08f64affe1f.
+- UWH: skills 63a3cf6855fd97a4a5136a7f872877e6dd73df08, package.mjs blob e8529a296a5538ec93e7b5056f8d8c243502b4fd, bundle.mjs blob a66d3573e4226605811e05699058ffd5522cf33c. UWH-CA-058-ACCEPT-01; package a73140e202f876258a1f4419cb824747ae814ecc1f0cb0b45a2b2a5627dc9a25; bundle b9a15200f59863b114123af26ba3f00cfdc232a524e9bda12ac3be90b7cc74e9.
+- Spec Kit: github/spec-kit 34a0d388eac671d656eb05b125ad3ed6056168ed, v1.3.0. Installer skills b55af441c54b484b26813c8b49341dd373e1d16f; SK-INSTALL-Q02-ACCEPT-001; package f1642bffd8e3a67adf1a1b75dfbc38392a06618d7da330f9e3afea2c69911c70.
+- Adapter: skills f339f66f0179d0bcfa2ba91e4391918dfe0d386e; SK-4H-IMPL-ACCEPT-001; package f87268ce2fe400262e4c749d881b98c462efa075f08e3d1557303d9bddbaefe9; upstream accepted, NOT adopted downstream.
+- Evidence: skills PRs 60, 63, 64, 65; HONEYGRIT PRs 4, 12; native postmerge run 50527765356; Q-02 closure issue 6 comment 7873080106. See framework-pins.md and spec-kit-adoption.md. Digests are retained accepted identities, not freshly recomputed here.
+
+## Interface crosswalk
+0x0 orientation only. All 15 dispatchable code/command pairs agree in pinned safety table and both UWH resolvers: 0x1 build, 0x2 maintain, 0x3 diagnose, 0x4 investigate, 0x5 record, 0x6 communicate, 0x7 design, 0x8 represent, 0x9 prioritize, 0xA teach, 0xB verify, 0xC inspect, 0xD sustain, 0xE coordinate, 0xF envision. One primary, up to two distinct companions. Package resolver binds distributed package, legacy resolver binds bundle; fixed registry, no external overlay resolution. Purpose is not authority. Both return execution_authorized:false. Historical QVCH naming differs from current upstream guidance (observed main blob 4ef23d00a671b329ec1ae8b361f1230af9910d26, commit not resolved during assessment); current names Qualified Verification and Control Harness and Universal Work Harness; preserve installation identifier unified-work-harness.
+
+Safety: psychosocial safety is continuous organizational responsibility. Reviewed intake checks declared capacity, reviewer availability, authority, scope, concerns and expiry; not actual workload or consent. Concern answer requires recipient reassessment; unresolved concern holds dependent work. Interim protections, safe escalation and effectiveness review external. Emergency procedures not queued behind ordinary work.
+
+UWH top-level coordinator; embedded Hypervisor v1/work-contract v1 binds ordered assignment fields. Attended v2 scope binds intake, review, workspace and predecessor digests. Offer paused/no writer; acceptance exact digest does not resume; explicit resume requires current accepted recipient, fresh review/checkpoint and no concern/transfer. Pause clears writer; revision clears acceptance; transfer retains withdrawn predecessor and new unaccepted successor. Submit active recipient; reviewer rework or approve; explicit close completes. Release separately authorized. Records not authenticated signatures or OS locks. Attended record persistence distinct from existing queue/outbox.
+
+Spec Kit core before/after hooks: specify, clarify, plan, tasks, analyze, implement, checklist, constitution. HONEYGRIT registered before/after specify, plan, implement, after tasks/analyze (8/8 declared); session_start separate, runtime dispatch not qualified. Template order and condition behavior differ from HookExecutor; no invented review hook. Adapter manifest v1 exact raw plan/spec/tasks bytes, full Git OID/format, selected task IDs, canonical JSON SHA256; 4MiB each, 12MiB total, 64KiB manifest, 1–256 task IDs. Reject tested dirty/ambiguous paths and mismatches; not atomic isolation. Dependency speckit-manifest:v1:sha256:<digest> plus substantive acceptance check binds reviewed intake and assignment. inspectBinding returns state, never execution authority; material change requires fresh review/reoffer/accept/resume. Supporting artifacts outside initial manifest. No downstream adoption.
+
+## Spec 001 traceability
+| Requirement | Disposition | Future work |
+|---|---|---|
+| FR-001 | Partial: pinned sources and purpose mapping | Q-03 documentation, Q-05 conformance |
+| FR-002 | Partial: upstream adapter and attended contract | Q-05, separate adoption |
+| FR-003 | Partial: hosted checks, no shared local verifier | Q-05 |
+| FR-004 | Partial: synthetic Git compatibility and digests | Q-01, Q-05 |
+| FR-005 | Procedurally demonstrated; integrated controls outstanding | Q-05 |
+| FR-006 | Registration demonstrated, enforcement outstanding | Q-04, Q-05 |
+| FR-007 | Observed in qualified synthetic scope, continuing constraint | All |
+No numerical coverage claims or formal Spec 001 acceptance.
+
+## HG-Q03-FINDINGS-v1
+DD documentation drift; AB architectural boundary; EL evidence limitation; CG control gap; AP adoption prerequisite. No runtime defect established by static review.
+| ID | Finding | Class | Action | Disposition |
+|---|---|---|---|---|
+| D01 | Historical QVCH/UWH naming drift | DD | CA-01 | Current upstream names agree; historical pin unchanged. |
+| D02 | Older UWH cross-reference | DD | CA-01 | Resolver body matches; whole package compatibility unproven. |
+| D03 | Adapter README acceptance pending | DD | CA-01 | Upstream package member; no edit here. |
+| D04 | Safety source verification status stale | DD | CA-01 | Correct downstream status. |
+| D05 | Distinct resolver schemas and identity boundaries | AB | CA-02 | Select explicit interface. |
+| D06 | Purpose recommendation not capability activation | AB | CA-02 | Separate effects and authority. |
+| D07 | Fixed registry excludes external overlays | AB | CA-02 | Separate reviewed routing if required. |
+| D08 | Contract retains primary purpose only | AB | CA-02 | Preserve original profile externally. |
+| D09 | Purpose differs from dispatch kind | AB | CA-02 | No implied authority. |
+| D10 | Declared capacity not observed workload | EL | CA-03 | Human evidence required. |
+| D11 | Review expiry not continuous enforcement | CG | CA-04 | Blocks continuous enforcement claim. |
+| D12 | Declared actors not authenticated consent | EL | CA-03 | External trust model. |
+| D13 | Interim protection and effectiveness external | AB | CA-03 | Organizational responsibility. |
+| D14 | Named escalation route not necessarily safe | EL | CA-03 | Independent route assessment. |
+| D15 | Recorded pause not process interruption | CG | CA-04 | Actual effect observation. |
+| D16 | Psychosocial assessment and anti-retaliation external | AB | CA-03 | Organizational responsibility. |
+| D17 | Digest not signature | EL | CA-03 | Related to D12; no double counting. |
+| D18 | Recorded writer not OS lock | CG | CA-04 | Independent host enforcement. |
+| D19 | Attended workspace declaration not actual files | CG | CA-06 | Adapter selected artifacts narrower. |
+| D20 | Attended record selection not transactional | CG | CA-05 | Inspect existing SQLite queue/outbox; not general UWH claim. |
+| D21 | Evidence reference not content verification | CG | CA-06 | Substantive evidence review. |
+| D22 | Successor may carry reviewed authority changes | AB | CA-05 | Explicit delta review; not proven bypass. |
+| D23 | Closure not release authority | AB | CA-07 | Separate release gate. |
+| D24 | Legacy checkpoint compatibility | EL | CA-05 | Historical reconciliation. |
+| D25 | Registration not runtime dispatch or denial | CG | CA-04 | Actual host qualification. |
+| D26 | Manifest covers three core artifacts | EL | CA-06 | Supporting artifacts separately reviewed. |
+| D27 | Binding inspection not execution admission | AB | CA-06 | Returned state requires policy evaluation. |
+| D28 | Adapter not adopted downstream | AP | CA-08 | Separate adoption decision. |
+| D29 | Hook ordering and condition differences | AB | CA-04 | Do not rely on template semantics for safety. |
+| D30 | Material change requires fresh manifest and review | AP | CA-06 | Preserve old acceptance; fresh offer. |
+| D31 | Manifest checks not atomic isolation | EL | CA-04 | Accepted upstream limitation; independent isolation. |
+
+Historical HG-Q03-07 aliases: D25→D25; D26→D29; D27→D26; D28→D31; D29→D27; D30→D28. D01–D24 unchanged. Canonical D30 retains original material-change meaning. Owner approved reconciliation; historical numbering not silently overwritten.
+
+## Corrective-action packages
+| Canonical | Scope | Owner / workstream | HG-Q03-07 aliases |
+|---|---|---|---|
+| CA-01 | Terminology and documentation | Upstream/downstream Q-03 | CA-01, CA-02 |
+| CA-02 | Purpose/capability interfaces | Upstream Q-05 | CA-03 |
+| CA-03 | Safety and accountable admission | Shared/organizational Q-05 | CA-04 |
+| CA-04 | Independent host enforcement | Shared Q-04 | CA-06 |
+| CA-05 | Authoritative coordination persistence | Upstream Q-05 | CA-05 |
+| CA-06 | Workspace and evidence binding | Shared Q-05 | CA-05, CA-08 |
+| CA-07 | Independent release authority | Shared/downstream Q-05 | CA-08 |
+| CA-08 | Immutable adapter adoption | Downstream separate decision | CA-07 |
+
+## Adversarial observations
+AR-01 reuse existing SQLite/outbox before new persistence; AR-02 binding inspection descriptive (D27); AR-03 extension >=1.3.0 not qualification beyond pinned v1.3.0; AR-04 supporting artifacts outside manifest (D26); AR-05 MRM interface outside scope; AR-06 permanent revision-bound record required. Assistant-led review not independent external audit. Earlier numerical coverage and fixed blocker counts withdrawn. Zero runtime defects identified is not proof of absence. Conditional holds: integrated lifecycle D19/D21/D26/D27/D28/D30; runtime D11/D15/D18/D25/D31; distributed authority D12/D17/D20. Q-01 and Q-06 remain unqualified. No fresh executable tests in Q-03 assessment. Existing upstream and downstream residual limitations retained.
+
+## Disposition
+Accepted scoped assessment and planning baseline only. Spec 001 draft. Issue #7 remains open. Upstream documentation changes separately controlled, including package-member README changes that would alter package identity. No Zeta/Zettalabs material, real OT, provider execution or deployment. Documentation candidate requires review and explicit merge authorization.
