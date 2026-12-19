@@ -26,6 +26,8 @@ Accepted raw/package identities (not freshly recomputed):
 
 Retain [Q-03 assessment](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/q03-interface-assessment.md), [framework pins](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/framework-pins.md), [Q-02 adoption](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/spec-kit-adoption.md) and [UWH closure](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/uwh-ca-058-closure.md) and every residual limitation therein. Historical names and current names are not interchangeable pin changes.
 
+Additional retained Q-02 identities: Spec Kit annotated tag object `91261fdcf1738cb095a31ff5bee145f502e3af91`; CPython 3.12.12 Linux x86-64 archive SHA-256 `fba5169cce4ca9a564fddde612e31928cb7c6e1d462b1040aabc4af8289cb101`; bundled pip wheel SHA-256 `c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f`. These are retained historical identities, not fresh measurements. See the linked adoption record for full provenance and limitations.
+
 ## Method and milestones
 
 Static pinned-source inspection and representative test-source review, not fresh execution or external certification. Historical passing results apply only to their actual tested subjects. HG-Q05-00 inventory, 01 purpose, 02 admission, 03 persistence, 04 evidence (recovered, recorder hold), 05 integration, 06 completion (reconstructed), 07 design, 08 planning (recovered), 09 adversarial review are dispositioned for planning. No tests executed during assessment. F35–F45 precede recovered F46–F57 intentionally. F58–F68 reconstructed, not verbatim recovery. Subsequent reports incorrectly marked these unrecovered; HG-Q05-06-REC corrected that. HG-Q05-DOC-001 incorrectly described AR06–AR12 as unavailable; HG-Q05-DOC-REC-001 recovered the complete visible definitions without reconstruction. Owner confirmed both reconciliations. AH-01/AH-09 administratively dispositioned only.
@@ -232,18 +234,18 @@ Planning boundaries, not necessarily distributed packages. G0 read-only assessme
 
 | ID | Definition | Disposition |
 |---|---|---|
-| Q05-AR01 | Competing authority sources | High. Keep native UWH state authoritative; verification returns findings only. |
-| Q05-AR02 | Unnecessary universal schemas | Medium. Use native records directly; add only a minimal composition envelope. |
-| Q05-AR03 | Verifier self-trust | High. Distinguish independently reviewed verifier identity from the candidate being inspected. |
-| Q05-AR04 | Non-atomic evidence inspection | High. Bind observations to exact subjects and revalidate relevant identities before consequential decisions. |
-| Q05-AR05 | Incomplete policy semantics | High. Require explicit policy membership, applicability and completeness checks. |
-| Q05-AR06 | Inspection versus enforcement | High. Preserve non-authorizing results and independent host enforcement. |
-| Q05-AR07 | Evidence provenance | High. Retain provenance, trust basis and evidence-depth distinctions. |
-| Q05-AR08 | Synthetic assurance scope | High. Do not claim operational assurance without a separately qualified extension. |
-| Q05-AR09 | Recorder dependency | High. Exclude recorder adoption from the initial implementation scope. |
-| Q05-AR10 | Workflow identity overstatement | Medium. Retain actual inspected revision and distinguish head, merge and upstream-only checks. |
-| Q05-AR11 | Lifecycle overgeneralization | Medium. Treat gates as applicable decisions, not a replacement lifecycle. |
-| Q05-AR12 | Assessment completeness | Medium. Preserve recovery history and avoid claiming exhaustive source or test coverage. |
+| Q05-AR01 | Competing authority sources: A shared verifier could become a second authoritative state machine if it evaluates and applies transitions. | High. Keep native UWH state authoritative; verification returns findings only. |
+| Q05-AR02 | Unnecessary universal schemas: A normalized request and result format could expand into a replacement contract or evidence model. | Medium. Use native records directly; add only a minimal composition envelope. |
+| Q05-AR03 | Verifier self-trust: Candidate-controlled verifier code could report its own success. | High. Distinguish independently reviewed verifier identity from the candidate being inspected. |
+| Q05-AR04 | Non-atomic evidence inspection: Sequential checks may inspect different states of a changing workspace or contract. | High. Bind observations to exact subjects and revalidate relevant identities before consequential decisions. |
+| Q05-AR05 | Incomplete policy semantics: An omitted required check or permissive not-applicable disposition could create a false pass. | High. Require explicit policy membership, applicability and completeness checks. |
+| Q05-AR06 | Inspection versus enforcement: Passing admission inspection could be mistaken for permission or actual runtime containment. | High. Preserve non-authorizing results and independent host enforcement. |
+| Q05-AR07 | Evidence provenance: Digest consistency and producer-declared events do not establish authenticated origin or substantive truth. | High. Retain provenance, trust basis and evidence-depth distinctions. |
+| Q05-AR08 | Synthetic assurance scope: The offline evidence evaluator could be repurposed beyond its accepted synthetic compatibility boundary. | High. Do not claim operational assurance without a separately qualified extension. |
+| Q05-AR09 | Recorder dependency: Recorder integration is proposed despite unavailable independent implementation sources. | High. Exclude recorder adoption from the initial implementation scope. |
+| Q05-AR10 | Workflow identity overstatement: Workflow association with a PR head has previously been conflated with actual checkout identity. | Medium. Retain actual inspected revision and distinguish head, merge and upstream-only checks. |
+| Q05-AR11 | Lifecycle overgeneralization: The conceptual authority gates could become a mandatory sequence for every work type. | Medium. Treat gates as applicable decisions, not a replacement lifecycle. |
+| Q05-AR12 | Assessment completeness: Interrupted responses, reconstructed findings and representative test inspection limit traceability claims. | Medium. Preserve recovery history and avoid claiming exhaustive source or test coverage. |
 
 ## Holds
 
@@ -345,6 +347,10 @@ Original technical disposition 8 satisfied, 3 conditional, 1 pending; owner acce
 - [.github/workflows/uwh-proposed-pin.yml](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/.github/workflows/uwh-proposed-pin.yml)
 - [docs/governance/hooks.md](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/hooks.md)
 - [docs/governance/host-enforcement.md](https://github.com/chrisjones77/honeygrit/blob/f70e06b58f08e9ca8e425f003d66f88dad48b9debd54acd9847162539e281095/docs/governance/host-enforcement.md)
+
+## Documentation review reconciliation
+
+DOC-M03 restored the full adversarial observation statements alongside their original titles, priorities and required responses; the earlier authoring compressed these into titles and responses. Added explicit retained Q-02 tag/runtime identities. No register identifiers or accepted pins changed. The canonical finding wording in early milestone groups is a concise transcription of the assessment record, not a claim of verbatim recovery of every historical sentence.
 
 ## Permanent disposition procedure
 
