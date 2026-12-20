@@ -51,6 +51,22 @@ Paths relative to chrisjones77/skills. The first two files matched F2 byte for b
 
 The available record supports continuity and traceability failures. It does not establish a platform root cause, routing change, resource constraint or service incident.
 
+### Diagnostic timeline for AUD-01 through AUD-06 and AUD-10
+
+**F2 was the last likely good response for interaction continuity.** The suspected diagnostic boundary is the F2–G1 transition on 2026-12-19, from 17:06:18 to 17:13:07 EST (22:06:18 to 22:13:07 UTC), a window of 6 minutes 49 seconds. G1 was the first likely degraded response in this sequence.
+
+| Time (EST) | Retained observation |
+|---|---|
+| 17:06:18 | F2 ended with the named action “Next — resolve package compatibility”. |
+| 17:11:15 | The owner sent “Next”. The transcript does not show how it was submitted. |
+| 17:13:07 | G1 described the next increment in prose. |
+| 17:45:18 | The owner explicitly reported loss of styling and inline rendering. This dates the report. The exact onset remains unknown. |
+| 17:45:50 | The owner requested restoration of the Next button. |
+
+Earlier capability interruptions and the D2 source recovery were followed by renewed progress. Around F2–G1, the change in continuation format coincided with summarized conversation context, an unavailable prior workspace and the stale increment A attachment. The original requirement and case definitions later required separate recovery. Treat loss of interactive rendering (GenUI) as a warning to verify continuity. Retained text cannot confirm client rendering, a feature switch or a common cause.
+
+Use F2 as the comparison point for this diagnosis. G5 remains the last hash-verified candidate in this workstream and RECOVERY-001 remains the requirements checkpoint. Both F2 files matched their G5 counterparts. Several coverage gaps were already present in F2, so the timing cannot explain their creation. All holds and the owner’s stand-down remain in force.
+
 ## Corrective design backlog
 
 | Finding | Original cases | Required distinction or evidence |
